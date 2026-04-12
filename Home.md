@@ -23,7 +23,7 @@ Jump Delay Fix is a client-side movement quality-of-life mod for Minecraft that 
 - Java: `21`
 - Current active Minecraft patch line: `1.21.x`
 - Current validated support range: `1.21.9-1.21.11`
-- Current mod version: `1.3.0`
+- Current mod version: `1.0.0`
 
 Version metadata is managed in `gradle.properties` and validated during build by `publishReadyCheck`.
 
@@ -32,8 +32,8 @@ Version metadata is managed in `gradle.properties` and validated during build by
 - Fully client-side implementation
 - Shared logic in `common` with thin loader integrations (`fabric`, `neoforge`)
 - One-release, multi-patch strategy within one Minecraft line when technically valid
-- Adaptive profiles with rollback-aware switching
-- In-game settings, HUD editor, and preset import/export
+- Adaptive profiles with optional rollback-aware auto switching
+- In-game settings focused on toggle, profile selection, and auto mode
 
 ## Keybind Defaults
 
