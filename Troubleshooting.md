@@ -1,52 +1,42 @@
 # Troubleshooting
 
-## Mod Does Not Load
+## Mod is not loading
 
-Check:
+- Check that you have the correct Fabric API or NeoForge version installed.
+- Verify the JAR filename matches your Minecraft version.
 
-- You installed the correct loader artifact (Fabric vs NeoForge)
-- Your Minecraft version is in the supported range
-- Java runtime is version `21`
-- Required loader/API dependencies are present
+## Jump feels the same as vanilla
 
-## Red Errors in IDE
+- Open the in-game settings screen and verify the mod is **enabled**.
+- Make sure the active profile is not set to **VANILLA**.
 
-If VS Code still shows red after updates:
+## Settings screen not showing (Fabric)
 
-1. Run `./gradlew --no-daemon clean buildAll`
-2. Reload Gradle project in IDE
-3. Ensure Java toolchain points to version `21`
+- Install [ModMenu](https://modrinth.com/mod/modmenu) to enable the settings screen on Fabric.
 
-If command-line build is green and IDE still highlights errors, this is usually an index/sync issue, not a runtime defect.
+## Config file location
 
-## Keybinds Do Nothing
+```
+.minecraft/config/jumpdelayfix/config.json
+.minecraft/config/jumpdelayfix/servers.json
+```
 
-Check:
+Delete these files to reset to defaults.
 
-- No key conflicts in Controls
-- You are in a client world/session
-- Mod is enabled (`J` toggle)
+## Build fails locally
 
-## Wrong Profile Behavior
+Run:
 
-Check in settings:
+```bash
+./gradlew clean buildAll strictCheck --stacktrace
+```
 
-- `Auto Profile` is enabled if you expect automatic switching
-- you did not manually cycle the profile recently, because manual selection turns Auto Profile off
-- the current server has enough recent jump samples for the mod to adapt
+Check the output for specific error messages. Most issues are caused by mismatched Fabric API or NeoForge versions.
 
-If needed, turn Auto Profile off, pick a profile manually, and then re-enable Auto Profile when you want automatic switching back.
+## Reporting Issues
 
-## Release Workflow Failed
+Open an issue at [github.com/kizio806/jump-delay-fix/issues](https://github.com/kizio806/jump-delay-fix/issues) with:
 
-Checklist:
-
-- Tag matches `mod_version` in `gradle.properties`
-- `publishReadyCheck` passes locally
-- Modrinth secrets are configured in GitHub repository settings
-- Artifact names are unique and not duplicated in release assets
-
-## Need Help
-
-- Open issue: https://github.com/kizio806/jump-delay-fix/issues
-- Include Minecraft version, loader/version, mod version, logs, and reproduction steps
+- Minecraft version
+- Loader (Fabric / NeoForge) and version
+- Full crash log or error message

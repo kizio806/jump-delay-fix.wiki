@@ -1,31 +1,15 @@
-# Wiki Source Files
+# README
 
-This folder contains markdown pages prepared for GitHub Wiki.
+This directory contains the source files for the [GitHub Wiki](https://github.com/kizio806/jump-delay-fix/wiki).
 
-## Files
+Files here are automatically synced to the wiki on every push to `main` via the `wiki-sync.yml` GitHub Actions workflow.
 
-- `Home.md`
-- `Installation-and-Compatibility.md`
-- `User-Guide.md`
-- `Development-and-Release.md`
-- `Troubleshooting.md`
-- `_Sidebar.md`
+## Pages
 
-## Publish to GitHub Wiki
-
-Option 1: Web UI copy-paste
-
-1. Open the repository Wiki tab
-2. Create pages with the same names
-3. Paste content from files in this folder
-
-Option 2: Push to wiki git repository
-
-```bash
-git clone https://github.com/kizio806/jump-delay-fix.wiki.git /tmp/jump-delay-fix-wiki
-cp docs/wiki/*.md /tmp/jump-delay-fix-wiki/
-cd /tmp/jump-delay-fix-wiki
-git add .
-git commit -m "docs(wiki): initialize project wiki pages"
-git push
-```
+| File | Wiki Page |
+|------|-----------|
+| `Home.md` | [Home](https://github.com/kizio806/jump-delay-fix/wiki) |
+| `Installation-and-Compatibility.md` | [Installation and Compatibility](https://github.com/kizio806/jump-delay-fix/wiki/Installation-and-Compatibility) |
+| `User-Guide.md` | [User Guide](https://github.com/kizio806/jump-delay-fix/wiki/User-Guide) |
+| `Development-and-Release.md` | [Development and Release](https://github.com/kizio806/jump-delay-fix/wiki/Development-and-Release) |
+| `Troubleshooting.md` | [Troubleshooting](https://github.com/kizio806/jump-delay-fix/wiki/Troubleshooting) |

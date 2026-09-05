@@ -1,43 +1,38 @@
 # User Guide
 
-## Default Keybinds
+## In-Game Controls
 
-- `J` -> Toggle Jump Delay Fix
-- `H` -> Cycle jump profile
-- `O` -> Open settings
+| Action | Default Key |
+|--------|-------------|
+| Toggle mod on/off | `J` |
+| Cycle jump profile | `K` |
 
-## Profiles
+> Keys can be rebound in Minecraft's **Options → Controls** screen.
 
-Jump Delay Fix provides three profiles:
+## Jump Profiles
 
-- `Competitive` -> fastest feel, low rollback tolerance
-- `Smart Adaptive` -> balanced default
-- `Stable Anti-Rubberband` -> safer for unstable/high-latency servers
+| Profile | Description |
+|---------|-------------|
+| `SMART` | Adaptive mode. Automatically selects the best behavior based on detected server rollback history. Recommended for most players. |
+| `COMPETITIVE` | Stricter rollback checks. Best for competitive PvP servers with noticeable latency. |
+| `VANILLA` | Disables all mod logic. Behaves identically to unmodded Minecraft. |
 
-The profile can switch automatically based on measured rollback and ping, if auto switching is enabled.
+## Settings Screen
 
-## Main Settings
+On Fabric with ModMenu installed, access settings via **Mods → Jump Delay Fix → Configure**.
 
-- Enable/disable mod
-- Cycle jump profile manually
-- Toggle Auto Profile switching on or off
+On NeoForge, open **Options → Mod Options → Jump Delay Fix**.
 
-Manual profile selection always disables auto switching for the current setup.
-If you want the mod to manage profile changes again, turn Auto Profile back on in the settings screen.
+The settings screen allows you to:
 
-## Configuration File
+- Enable or disable the mod.
+- Select your preferred jump profile.
+- View current server adaptive stats.
 
-- File location: `config/jumpdelayfix.properties`
-- Includes the Auto Profile toggle and per-server profile memory
+## Server Profiles
 
-Per-server memory lets the mod remember which profile was last used on each server.
+The mod remembers the optimal profile for each server you connect to. Profiles are stored in:
 
-## Safety Model
-
-This mod is client-side only. It does not move gameplay authority to the server.
-
-Safety mechanisms:
-
-- rollback-aware adaptive penalties
-- optional auto switching between `Competitive`, `Smart Adaptive`, and `Stable`
-- per-server memory to avoid cross-server behavior bleed
+```
+.minecraft/config/jumpdelayfix/servers.json
+```
